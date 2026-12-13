@@ -1,0 +1,8 @@
+# Reference exports from Google Stitch — not part of the app build.
+# design.md is a concatenation of 15 full HTML documents saved as .md, and
+# technova_index.html is a standalone export, so linters report many structural
+# warnings (MD025/MD041/MD012/MD013...). Ignore the whole reference folder.
+stitch-design/
+
+node_modules/
+dist/

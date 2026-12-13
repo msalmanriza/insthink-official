@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand + accent */
+  --color-accent: #126937;
+  --color-hero-tint: #eaf3ee;
+  --color-dark-bar: #0b120e;
+  --color-rating-star: #f59e0b;
+
+  /* Light scheme */
+  --color-light-primary: #004f26;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #126937;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #47654d;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #c9ebcc;
+  --color-light-on-secondary-container: #1a3621;
+  --color-light-tertiary: #762938;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-background: #ffffff;
+  --color-light-on-background: #181d18;
+  --color-light-surface: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f7fbf3;
+  --color-light-surface-container: #f1f5ed;
+  --color-light-surface-container-high: #e5e9e2;
+  --color-light-surface-container-highest: #e0e4dc;
+  --color-light-on-surface: #181d18;
+  --color-light-surface-variant: #dbe5d9;
+  --color-light-on-surface-variant: #3f4940;
+  --color-light-outline: #707a6f;
+  --color-light-outline-variant: #bfc9bd;
+  --color-light-inverse-surface: #0b120e;
+  --color-light-inverse-on-surface: #eef2ea;
+
+  /* Dark scheme */
+  --color-dark-primary: #87d89a;
+  --color-dark-on-primary: #003919;
+  --color-dark-primary-container: #126937;
+  --color-dark-on-primary-container: #ffffff;
+  --color-dark-secondary: #aecfb1;
+  --color-dark-on-secondary: #1a3621;
+  --color-dark-secondary-container: #35523b;
+  --color-dark-on-secondary-container: #c9ebcc;
+  --color-dark-tertiary: #ffb2bb;
+  --color-dark-on-tertiary: #5d1525;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #101410;
+  --color-dark-on-background: #e0e4dc;
+  --color-dark-surface: #101410;
+  --color-dark-surface-container-lowest: #0b0f0b;
+  --color-dark-surface-container-low: #181d18;
+  --color-dark-surface-container: #1c211c;
+  --color-dark-surface-container-high: #272b26;
+  --color-dark-surface-container-highest: #313631;
+  --color-dark-on-surface: #e0e4dc;
+  --color-dark-surface-variant: #3f4940;
+  --color-dark-on-surface-variant: #bfc9bd;
+  --color-dark-outline: #899388;
+  --color-dark-outline-variant: #3f4940;
+  --color-dark-inverse-surface: #e0e4dc;
+  --color-dark-inverse-on-surface: #181d18;
+
+  /* Typography families */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+  --font-sans: "Instrument Sans", sans-serif;
+
+  /* Type scale */
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 58px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-display-md: 40px;
+  --text-display-md--line-height: 46px;
+  --text-display-md--letter-spacing: -0.75px;
+  --text-display-md--font-weight: 800;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.5px;
+  --text-display-md-mobile--font-weight: 800;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    color: var(--color-light-on-surface);
+    background-color: var(--color-light-surface);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Material Symbols normalization (matches stitch-design reference) */
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+}
+
+/* ---- Storefront motion utilities ---------------------------------------
+   Transform/opacity only so animations stay compositor-friendly and never
+   cause layout shift. Every effect is disabled under prefers-reduced-motion. */
+@keyframes insthink-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes insthink-badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.32);
+  }
+  65% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes insthink-icon-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: insthink-fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-badge-pop {
+  animation: insthink-badge-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-icon-pop {
+  animation: insthink-icon-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Navbar: scroll-aware surface (background + soft shadow + blur) */
+.site-header {
+  transition: background-color 240ms ease, box-shadow 240ms ease, backdrop-filter 240ms ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px -24px rgba(11, 18, 14, 0.55);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+}
+
+/* Navbar: animated underline that grows from the centre */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Leaflet map polish for the Insthink order tracking card */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--color-hero-tint);
+  z-index: 0;
+}
+
+.leaflet-container .leaflet-control-attribution {
+  font-family: var(--font-body);
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  border-radius: var(--radius-default);
+}
+
+/* Origin / destination pins (green + red) */
+.insthink-pin-marker {
+  background: transparent;
+  border: 0;
+}
+
+.insthink-pin-marker svg {
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(11, 18, 14, 0.32));
+}
+
+/* Courier marker (bright blue) with a soft pulsing halo */
+.insthink-courier-marker {
+  background: transparent;
+  border: 0;
+}
+
+.insthink-courier-marker__pulse {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.24);
+  animation: insthink-courier-pulse 2.2s ease-out infinite;
+}
+
+.insthink-courier-marker__body {
+  position: relative;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  margin: 5px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 3px solid #ffffff;
+  background: #2563eb;
+  box-shadow: 0 2px 8px rgba(11, 18, 14, 0.35);
+}
+
+.insthink-courier-marker__body svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes insthink-courier-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Permanent map labels stay legible on any tile colour */
+.leaflet-tooltip.insthink-marker-label {
+  border: 0;
+  border-radius: 9999px;
+  padding: 3px 9px;
+  background: rgba(11, 18, 14, 0.9);
+  color: #eef2ea;
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 6px rgba(11, 18, 14, 0.25);
+}
+
+.leaflet-tooltip.insthink-marker-label::before {
+  display: none;
+}
+
+/* Legend swatches reuse the exact marker artwork and palette */
+.insthink-legend-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 24px;
+}
+
+.insthink-legend-marker svg {
+  display: block;
+  width: 16px;
+  height: auto;
+}
+
+.insthink-legend-marker--courier {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+.insthink-legend-marker--courier svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insthink-courier-marker__pulse {
+    animation: none;
+  }
+
+  .animate-fade-up,
+  .animate-badge-pop,
+  .animate-icon-pop {
+    animation: none !important;
+  }
+
+  .site-header,
+  .nav-underline::after {
+    transition: none;
+  }
+}

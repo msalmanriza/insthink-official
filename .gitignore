@@ -1,0 +1,6 @@
+# Stitch design assets
+stitch-design/
+
+.env
+.env.*
+!.env.example
