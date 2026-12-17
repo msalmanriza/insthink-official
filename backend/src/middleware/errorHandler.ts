@@ -2,6 +2,7 @@ import type { ErrorRequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { isProduction } from '../config/env';
+import { applyCorsHeaders } from '../config/cors';
 import { ApiError } from '../utils/ApiError';
 
 interface MongoDuplicateError {
@@ -9,7 +10,7 @@ interface MongoDuplicateError {
   keyValue?: Record<string, unknown>;
 }
 
-export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   let statusCode = 500;
   let message = isProduction ? 'Internal server error' : 'Something went wrong';
   let errors: unknown;
@@ -61,5 +62,8 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   const body: Record<string, unknown> = { success: false, message };
   if (errors !== undefined) body.errors = errors;
 
+  // Keep CORS headers on 4xx/5xx responses for allowed origins so the browser
+  // surfaces the real error instead of masking it as a CORS failure.
+  applyCorsHeaders(req, res);
   res.status(statusCode).json(body);
 };

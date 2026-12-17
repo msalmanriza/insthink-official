@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import { applyCorsHeaders } from '../config/cors';
 
 interface RateLimitOptions {
   windowMs: number;
@@ -49,6 +50,7 @@ export const rateLimit = ({ windowMs, max, prefix, message }: RateLimitOptions) 
 
     if (bucket.count > max) {
       res.setHeader('Retry-After', String(retryAfter));
+      applyCorsHeaders(req, res);
       res.status(429).json({
         success: false,
         message:

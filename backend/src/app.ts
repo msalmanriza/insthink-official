@@ -4,31 +4,25 @@ import helmet from 'helmet';
 import mongoose from 'mongoose';
 import morgan from 'morgan';
 import { env } from './config/env';
+import { corsOptions } from './config/cors';
 import { errorHandler } from './middleware/errorHandler';
 import { notFound } from './middleware/notFound';
 import { apiLimiter } from './middleware/rateLimit';
 import { sanitizeRequest } from './middleware/sanitizeInput';
 import routes from './routes';
-import { ApiError } from './utils/ApiError';
 import { UPLOADS_DIR, UPLOADS_PUBLIC_PATH } from './utils/imageStorage';
 
 const app = express();
-
-const allowedOrigins = env.CORS_ORIGIN.split(',')
-  .map((origin) => origin.trim().replace(/\/+$/, '').toLowerCase())
-  .filter(Boolean);
-
-if (allowedOrigins.includes('*')) {
-  throw new Error(
-    'CORS_ORIGIN must list explicit origins. Wildcards are not allowed when authorization credentials are used.'
-  );
-}
 
 app.disable('x-powered-by');
 app.set('query parser', 'simple');
 if (env.TRUST_PROXY > 0) {
   app.set('trust proxy', env.TRUST_PROXY);
 }
+
+// CORS must run before every other middleware so preflight (OPTIONS) requests
+// are answered immediately and error responses still carry CORS headers.
+app.use(cors(corsOptions));
 
 app.use(
   helmet({
@@ -39,25 +33,6 @@ app.use(
     referrerPolicy: { policy: 'no-referrer' },
   })
 );
-
-const corsOptions: cors.CorsOptions = {
-  origin: (origin, callback) => {
-    // Same-origin/server-to-server requests have no Origin header.
-    const normalizedOrigin = origin?.replace(/\/+$/, '').toLowerCase();
-    if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
-      callback(null, true);
-      return;
-    }
-    callback(new ApiError(403, 'This origin is not allowed by CORS.'));
-  },
-  credentials: true,
-  maxAge: 600,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-};
-
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
 
 // Image data URLs are validated and capped in imageStorage before being
 // written to disk. The JSON body stays slightly above that limit.
