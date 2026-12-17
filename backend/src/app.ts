@@ -15,7 +15,7 @@ import { UPLOADS_DIR, UPLOADS_PUBLIC_PATH } from './utils/imageStorage';
 const app = express();
 
 const allowedOrigins = env.CORS_ORIGIN.split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 if (allowedOrigins.includes('*')) {
@@ -41,9 +41,10 @@ app.use(
 );
 app.use(
   cors({
-    origin: (origin, callback) => {
+        origin: (origin, callback) => {
       // Same-origin/server-to-server requests have no Origin header.
-      if (!origin || allowedOrigins.includes(origin)) {
+      const normalizedOrigin = origin?.replace(/\/+$/, '');
+      if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
         callback(null, true);
         return;
       }
