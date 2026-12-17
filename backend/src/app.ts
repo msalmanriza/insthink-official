@@ -15,7 +15,7 @@ import { UPLOADS_DIR, UPLOADS_PUBLIC_PATH } from './utils/imageStorage';
 const app = express();
 
 const allowedOrigins = env.CORS_ORIGIN.split(',')
-  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .map((origin) => origin.trim().replace(/\/+$/, '').toLowerCase())
   .filter(Boolean);
 
 if (allowedOrigins.includes('*')) {
@@ -39,23 +39,26 @@ app.use(
     referrerPolicy: { policy: 'no-referrer' },
   })
 );
-app.use(
-  cors({
-        origin: (origin, callback) => {
-      // Same-origin/server-to-server requests have no Origin header.
-      const normalizedOrigin = origin?.replace(/\/+$/, '');
-      if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
-        callback(null, true);
-        return;
-      }
-      callback(new ApiError(403, 'This origin is not allowed by CORS.'));
-    },
-    credentials: true,
-    maxAge: 600,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  })
-);
+
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    // Same-origin/server-to-server requests have no Origin header.
+    const normalizedOrigin = origin?.replace(/\/+$/, '').toLowerCase();
+    if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
+      callback(null, true);
+      return;
+    }
+    callback(new ApiError(403, 'This origin is not allowed by CORS.'));
+  },
+  credentials: true,
+  maxAge: 600,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+
 // Image data URLs are validated and capped in imageStorage before being
 // written to disk. The JSON body stays slightly above that limit.
 app.use(express.json({ limit: '6mb' }));
